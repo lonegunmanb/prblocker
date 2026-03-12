@@ -1,0 +1,22 @@
+name: Test Controlled Fail
+
+on:
+  pull_request:
+
+jobs:
+  test-controlled-fail:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check test-config.json
+        run: |
+          should_fail=$(jq -r '.should_fail' test-config.json)
+          echo "should_fail=$should_fail"
+          if [ "$should_fail" = "true" ]; then
+            echo "Configured to fail!"
+            exit 1
+          else
+            echo "Configured to succeed!"
+            exit 0
+          fi

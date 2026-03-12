@@ -1,0 +1,12 @@
+name: Test Approval
+
+on:
+  pull_request:
+
+jobs:
+  test-needs-approval:
+    runs-on: ubuntu-latest
+    environment: needs-approval
+    steps:
+      - name: Approved
+        run: echo "Deployment approved and running"

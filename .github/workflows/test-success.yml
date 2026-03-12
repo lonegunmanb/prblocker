@@ -1,0 +1,17 @@
+name: Test Success
+
+on:
+  pull_request:
+
+jobs:
+  test-success-1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Echo success
+        run: echo success
+
+  test-success-2:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Echo success
+        run: echo success
